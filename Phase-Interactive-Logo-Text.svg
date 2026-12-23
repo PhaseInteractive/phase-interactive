@@ -1,0 +1,37 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="980" height="280"
+     viewBox="30 68 245 70">
+
+  <!-- Purple logo symbol -->
+  <g fill="#9379EC">
+    <path d="M102 75
+             L51 75
+             L34 122
+             L46 121
+             L58 87
+             L97 87
+             L103 76 Z"/>
+
+    <path d="M50 128
+             L62 92
+             L93 92
+             L87 104
+             L70 104
+             L63 124 Z"/>
+  </g>
+
+  <!-- Company name -->
+  <text x="115" y="100"
+        font-family="Arial, sans-serif"
+        font-size="30"
+        font-weight="700"
+        fill="#FFFFFF">Phase</text>
+
+  <text x="115" y="130"
+        font-family="Arial, sans-serif"
+        font-size="30"
+        font-weight="400"
+        fill="#9379EC">Interactive</text>
+
+</svg>
