@@ -1376,3 +1376,153 @@ nav a.selected::after {
 .game-about-card {
     text-align: left;
 }
+.game-gallery-section {
+    position: relative;
+    width: 100%;
+    max-width: 1700px;
+    margin: 55px auto;
+    padding: 0 75px;
+    box-sizing: border-box;
+}
+
+.game-gallery {
+    width: 100%;
+    overflow: hidden;
+}
+
+.gallery-track {
+    display: flex;
+    width: max-content;
+    gap: 20px;
+    transition: transform 0.4s ease;
+    will-change: transform;
+}
+
+.gallery-slide {
+    flex: 0 0 260px;
+    width: 260px;
+    height: 165px;
+    box-sizing: border-box;
+    overflow: hidden;
+    border-radius: 9px;
+    border: 1px solid #383047;
+    background: #1b172b;
+}
+
+.gallery-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #817995;
+    font-size: 18px;
+}
+
+.gallery-slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.gallery-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+    width: 46px;
+    height: 46px;
+    border: none;
+    border-radius: 10px;
+    background: #9379ec;
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.gallery-arrow:hover {
+    background: #765bc9;
+}
+
+.gallery-prev {
+    left: 12px;
+}
+
+.gallery-next {
+    right: 12px;
+}
+
+@media (max-width: 650px) {
+    .game-gallery-section {
+        padding: 0 48px;
+    }
+
+    .gallery-track {
+        gap: 12px;
+    }
+
+    .gallery-arrow {
+        width: 36px;
+        height: 36px;
+        font-size: 17px;
+    }
+
+    .gallery-prev {
+        left: 5px;
+    }
+
+    .gallery-next {
+        right: 5px;
+    }
+}
+
+.game-about-section {
+    max-width: 1350px;
+    width: 92%;
+    margin: 80px auto 0 4%;
+    padding: 0;
+    text-align: left;
+}
+
+.game-about-section .section-label {
+    text-align: left;
+}
+
+.game-about-section h2 {
+    text-align: left;
+}
+
+.game-about-card {
+    text-align: left;
+}
+
+.game-about-card p {
+    text-align: left;
+}
+
+/* GAME DETAIL BUTTONS */
+
+.game-buy-button,
+.game-demo-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #9379ec;
+    color: white;
+    padding: 13px 27px;
+    border: none;
+    border-radius: 9px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background 0.2s ease;
+}
+
+.game-buy-button:hover,
+.game-demo-button:hover {
+    background: #765bc9;
+}
+
+.game-buy-button:active,
+.game-demo-button:active {
+    background: #654bb5;
+}
