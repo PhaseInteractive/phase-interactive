@@ -1121,3 +1121,311 @@ nav a.selected::after {
         transition: none;
     }
 }
+
+.page {
+    padding: 75px 6%;
+    padding-bottom: 120px;
+}
+
+.page-heading {
+    margin-bottom: 45px;
+}
+
+.page-heading h1,
+.team-heading h1 {
+    font-size: 46px;
+}
+
+.page-description {
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+.section-label {
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.games-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+}
+
+.game-art {
+    height: 190px;
+}
+
+.game-info {
+    padding: 30px;
+}
+
+.game-info h2 {
+    font-size: 24px;
+}
+
+.game-info p {
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.home-content {
+    padding: 75px 6% 100px;
+}
+
+.home-games {
+    margin-bottom: 100px;
+}
+
+.home-games-grid {
+    gap: 30px;
+}
+
+.home-game-card {
+    border: 2px solid rgba(147, 121, 236, 0.2);
+}
+
+.home-game-art {
+    height: 190px;
+}
+
+.home-game-info {
+    padding: 30px;
+}
+
+.home-game-info h3 {
+    font-size: 24px;
+}
+
+.home-game-info p {
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.home-explore-intro {
+    margin-bottom: 35px;
+}
+
+.home-explore-intro h2 {
+    font-size: 38px;
+}
+
+.home-explore-intro p:not(.section-label) {
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+.home-feature-grid {
+    gap: 28px;
+}
+
+.home-feature-card {
+    min-height: 250px;
+    padding: 35px;
+}
+
+.home-feature-card h3 {
+    font-size: 25px;
+}
+
+.home-feature-card p {
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.about-sections {
+    max-width: none;
+    gap: 28px;
+}
+
+.about-card {
+    padding: 30px;
+}
+
+.about-card h2 {
+    font-size: 23px;
+}
+
+.about-card p {
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.team-heading {
+    margin-top: 100px;
+    margin-bottom: 35px;
+}
+
+.team-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+    max-width: none;
+}
+
+.team-card {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 0;
+    overflow: hidden;
+    background: #1b172b;
+    border: 2px solid rgba(147, 121, 236, 0.2);
+    border-radius: 15px;
+}
+
+.team-image {
+    display: block;
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 0;
+}
+
+.team-info {
+    padding: 25px;
+    text-align: center;
+}
+
+.team-info h3 {
+    font-size: 22px;
+    margin: 0 0 8px;
+}
+
+.team-info p {
+    color: #aaa5b8;
+    font-size: 15px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.devlog-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 35px;
+    max-width: none;
+}
+
+.devlog-card {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 0;
+    overflow: hidden;
+    border-radius: 15px;
+    background: #1b172b;
+}
+
+.devlog-art {
+    width: 100%;
+    height: 300px;
+    border-radius: 0;
+    flex-shrink: 0;
+}
+
+.devlog-logo {
+    width: 75px;
+    height: 75px;
+}
+
+.devlog-info {
+    padding: 30px 35px 35px;
+}
+
+.devlog-category {
+    font-size: 12px;
+    padding: 7px 11px;
+}
+
+.devlog-info h3 {
+    font-size: 25px;
+    margin: 15px 0 10px;
+}
+
+.devlog-info p {
+    font-size: 16px;
+    line-height: 1.8;
+    -webkit-line-clamp: 2;
+}
+
+.devlog-button {
+    font-size: 15px;
+    margin-top: 18px;
+}
+
+.contact-list {
+    max-width: 650px;
+    gap: 18px;
+}
+
+.contact-card {
+    padding: 22px 25px;
+    gap: 22px;
+}
+
+.contact-icon {
+    width: 48px;
+    height: 48px;
+}
+
+.contact-info h3 {
+    font-size: 18px;
+}
+
+.contact-info p {
+    font-size: 15px;
+}
+
+@media (max-width: 900px) {
+    .team-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .about-sections {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .page {
+        padding: 45px 5%;
+        padding-bottom: 90px;
+    }
+
+    .page-heading h1,
+    .team-heading h1 {
+        font-size: 34px;
+    }
+
+    .games-grid,
+    .home-games-grid,
+    .team-list {
+        grid-template-columns: 1fr;
+    }
+
+    .home-content {
+        padding: 45px 5% 70px;
+    }
+
+    .home-game-art,
+    .game-art {
+        height: 180px;
+    }
+
+    .team-image {
+        height: 300px;
+    }
+
+    .devlog-art {
+        height: 210px;
+    }
+
+    .devlog-info {
+        padding: 25px;
+    }
+
+    .home-feature-card {
+        min-height: 0;
+    }
+}
