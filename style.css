@@ -729,7 +729,8 @@ nav a.selected::after {
 
 
 .home-page {
-  padding: 0;
+    padding: 0;
+    width: 100%;
 }
 
 
@@ -1125,6 +1126,10 @@ nav a.selected::after {
 .page {
     padding: 75px 6%;
     padding-bottom: 120px;
+}
+
+#home {
+    padding: 0;
 }
 
 .page-heading {
