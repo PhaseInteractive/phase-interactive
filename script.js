@@ -18,7 +18,8 @@ function updatePage() {
         "games",
         "about",
         "devlog",
-        "contact"
+        "contact",
+        "star-explorer"
     ];
 
     if (!validPages.includes(currentPage)) {
@@ -55,6 +56,20 @@ function updatePage() {
 window.addEventListener("hashchange", updatePage);
 
 updatePage();
+
+document.querySelectorAll(".about-button").forEach(function(button) {
+    button.addEventListener("click", function() {
+        const paragraph = button.previousElementSibling;
+
+        paragraph.classList.toggle("expanded");
+
+        if (paragraph.classList.contains("expanded")) {
+            button.textContent = "Read Less ↑";
+        } else {
+            button.textContent = "Read More ↓";
+        }
+    });
+});
 
 document.querySelectorAll(".about-button").forEach(function(button) {
     button.addEventListener("click", function() {
