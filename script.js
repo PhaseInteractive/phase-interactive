@@ -149,3 +149,19 @@ document.querySelectorAll(".about-button").forEach(function(button) {
         }
     });
 });
+
+const gallery = document.getElementById("game-gallery");
+
+document.querySelector(".gallery-prev").addEventListener("click", function() {
+    gallery.scrollBy({
+        left: -gallery.clientWidth,
+        behavior: "smooth"
+    });
+});
+
+document.querySelector(".gallery-next").addEventListener("click", function() {
+    gallery.scrollBy({
+        left: gallery.clientWidth,
+        behavior: "smooth"
+    });
+});
