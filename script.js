@@ -16,6 +16,7 @@ const games = {
         title: "Riverside",
         description: "Explore a vast open world, fish for exclusive fish, trade with NPCs, and make a life along the riverside.",
         buyLink: "YOUR-RIVERSIDE-ITCH-IO-LINK",
+        demoLink: "YOUR-RIVERSIDE-DEMO-LINK",
         hero: "images/riverside-hero.png",
         gallery: [
             "images/riverside-1.png",
@@ -33,6 +34,7 @@ const games = {
         title: "Mining Simulator",
         description: "YOUR MINING SIMULATOR DESCRIPTION",
         buyLink: "YOUR-MINING-SIMULATOR-ITCH-IO-LINK",
+        demoLink: "YOUR-MINING-SIMULATOR-DEMO-LINK",
         hero: "images/mining-hero.png",
         gallery: [
             "images/mining-1.png",
@@ -54,6 +56,7 @@ function openGame(gameId) {
     document.getElementById("game-title").textContent = game.title;
     document.getElementById("game-description").textContent = game.description;
     document.getElementById("game-buy-button").href = game.buyLink;
+    document.getElementById("game-demo-button").href = game.demoLink;
 
     document.getElementById("game-hero").style.backgroundImage =
         `linear-gradient(rgba(15, 11, 25, 0.25), rgba(15, 11, 25, 0.75)), url('${game.hero}')`;
