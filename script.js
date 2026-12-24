@@ -10,6 +10,9 @@ const observer = new IntersectionObserver(function(entries) {
     threshold: 0.12
 });
 
+let currentGalleryIndex = 1;
+let galleryTrack = null;
+
 
 const games = {
     riverside: {
@@ -18,7 +21,7 @@ const games = {
         buyLink: "YOUR-RIVERSIDE-ITCH-IO-LINK",
         demoLink: "YOUR-RIVERSIDE-DEMO-LINK",
         hero: "images/riverside-hero.png",
-        gallery: [1, 2, 3],
+        gallery: [1, 2, 3, 4, 5, 6, 7],
         tagline: "A WORLD WAITING TO BE DISCOVERED",
         intro: "Discover a peaceful world filled with secrets, unique characters, and adventures waiting around every corner.",
         aboutImage: "images/riverside-about.png",
@@ -31,13 +34,27 @@ const games = {
         buyLink: "YOUR-MINING-SIMULATOR-ITCH-IO-LINK",
         demoLink: "YOUR-MINING-SIMULATOR-DEMO-LINK",
         hero: "images/mining-hero.png",
-        gallery: [1, 2, 3],
+        gallery: [1, 2, 3, 4, 5, 6, 7],
         tagline: "YOUR TAGLINE",
         intro: "YOUR INTRODUCTION",
         aboutImage: "images/mining-about.png",
         aboutText: "YOUR ABOUT TEXT"
     }
 };
+
+function updateGallery() {
+    if (!galleryTrack) return;
+
+    const firstSlide = galleryTrack.querySelector(".gallery-slide");
+    if (!firstSlide) return;
+
+    const slideWidth = firstSlide.offsetWidth;
+    const gap = parseFloat(getComputedStyle(galleryTrack).gap) || 0;
+
+    const offset = (slideWidth + gap) * currentGalleryIndex;
+
+    galleryTrack.style.transform = `translateX(-${offset}px)`;
+}
 
 function openGame(gameId) {
     const game = games[gameId];
@@ -54,13 +71,35 @@ function openGame(gameId) {
     document.getElementById("game-about-text").textContent = game.aboutText;
 
     const gallery = document.getElementById("game-gallery");
+
     gallery.innerHTML = "";
     
-    game.gallery.forEach(function(number) {
-        const slot = document.createElement("div");
-        slot.className = "gallery-placeholder";
-        slot.textContent = "Screenshot " + number;
-        gallery.appendChild(slot);
+    galleryTrack = document.createElement("div");
+    galleryTrack.className = "gallery-track";
+    
+    gallery.appendChild(galleryTrack);
+    
+    game.gallery.forEach(function(item, index) {
+        const slide = document.createElement("div");
+        slide.className = "gallery-slide";
+    
+        if (typeof item === "string") {
+            const img = document.createElement("img");
+            img.src = item;
+            img.alt = game.title + " screenshot " + (index + 1);
+            slide.appendChild(img);
+        } else {
+            slide.classList.add("gallery-placeholder");
+            slide.textContent = "Screenshot " + (index + 1);
+        }
+    
+        galleryTrack.appendChild(slide);
+    });
+    
+    currentGalleryIndex = 1;
+    
+    requestAnimationFrame(function() {
+        updateGallery();
     });
 
     sessionStorage.setItem("currentGame", gameId);
@@ -137,18 +176,24 @@ document.querySelectorAll(".about-button").forEach(function(button) {
     });
 });
 
-const gallery = document.getElementById("game-gallery");
-
 document.querySelector(".gallery-prev").addEventListener("click", function() {
-    gallery.scrollBy({
-        left: -gallery.clientWidth,
-        behavior: "smooth"
-    });
+    if (!galleryTrack) return;
+
+    if (currentGalleryIndex > 0) {
+        currentGalleryIndex--;
+        updateGallery();
+    }
 });
 
 document.querySelector(".gallery-next").addEventListener("click", function() {
-    gallery.scrollBy({
-        left: gallery.clientWidth,
-        behavior: "smooth"
-    });
+    if (!galleryTrack) return;
+
+    const totalSlides = galleryTrack.children.length;
+
+    if (currentGalleryIndex < totalSlides - 1) {
+        currentGalleryIndex++;
+        updateGallery();
+    }
 });
+
+window.addEventListener("resize", updateGallery);
