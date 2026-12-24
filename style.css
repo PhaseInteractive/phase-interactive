@@ -987,25 +987,29 @@ nav a.selected::after {
 .game-detail-hero {
     min-height: 430px;
     width: 100%;
+    box-sizing: border-box;
     background-position: center;
     background-size: cover;
     background-repeat: no-repeat;
     border-bottom: 2px solid #9379ec;
+
     display: flex;
     align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 50px 25px;
+    justify-content: flex-start;
+
+    padding: 65px 6%;
+    text-align: left;
 }
 
 .game-detail-hero-content {
     max-width: 750px;
+    width: 100%;
 }
 
 .game-detail-hero h1 {
     font-size: clamp(38px, 6vw, 65px);
     color: white;
-    margin-bottom: 15px;
+    margin: 0 0 15px;
 }
 
 .game-detail-hero p {
@@ -1015,15 +1019,28 @@ nav a.selected::after {
     margin-bottom: 28px;
 }
 
-.game-buy-button {
-    display: inline-block;
-    background: #9379ec;
-    color: white;
+.game-detail-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.game-buy-button,
+.game-demo-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     padding: 13px 27px;
     border-radius: 9px;
     text-decoration: none;
     font-weight: 600;
-    transition: 0.2s;
+    transition: 0.2s ease;
+}
+
+.game-buy-button {
+    background: #9379ec;
+    color: white;
 }
 
 .game-buy-button:hover {
@@ -1031,21 +1048,38 @@ nav a.selected::after {
     transform: translateY(-2px);
 }
 
+.game-demo-button {
+    background: transparent;
+    border: 1px solid #9379ec;
+    color: white;
+}
+
+.game-demo-button:hover {
+    background: #9379ec;
+    transform: translateY(-2px);
+}
+
 .game-gallery-section {
     position: relative;
     display: flex;
     align-items: center;
-    gap: 15px;
-    margin: 35px 0;
+    gap: 12px;
+
+    max-width: 1100px;
+    width: 88%;
+    margin: 55px auto;
 }
 
 .game-gallery {
     display: flex;
-    gap: 18px;
+    flex: 1;
+    min-width: 0;
+    gap: 0;
+
     overflow-x: auto;
     scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
     scrollbar-width: none;
-    flex: 1;
 }
 
 .game-gallery::-webkit-scrollbar {
@@ -1054,23 +1088,32 @@ nav a.selected::after {
 
 .game-gallery img,
 .game-gallery video {
-    flex: 0 0 280px;
-    width: 280px;
-    height: 175px;
+    flex: 0 0 100%;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    max-height: 520px;
     object-fit: cover;
+
+    scroll-snap-align: start;
+
     border-radius: 12px;
     border: 1px solid #9379ec;
     background: #1b172b;
+    box-sizing: border-box;
 }
 
 .gallery-arrow {
     flex-shrink: 0;
-    width: 43px;
-    height: 43px;
+    width: 46px;
+    height: 46px;
+
     border: none;
     border-radius: 10px;
+
     background: #9379ec;
     color: white;
+
     font-size: 20px;
     cursor: pointer;
     transition: 0.2s;
@@ -1078,6 +1121,7 @@ nav a.selected::after {
 
 .gallery-arrow:hover {
     background: #a991ff;
+    transform: scale(1.05);
 }
 
 .game-intro {
