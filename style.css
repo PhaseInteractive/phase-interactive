@@ -979,3 +979,183 @@ nav a.selected::after {
         transform: none;
     }
 }
+
+.game-detail-page {
+    padding: 0 0 70px;
+}
+
+.game-detail-hero {
+    min-height: 430px;
+    width: 100%;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    border-bottom: 2px solid #9379ec;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 50px 25px;
+}
+
+.game-detail-hero-content {
+    max-width: 750px;
+}
+
+.game-detail-hero h1 {
+    font-size: clamp(38px, 6vw, 65px);
+    color: white;
+    margin-bottom: 15px;
+}
+
+.game-detail-hero p {
+    color: #e0dbea;
+    font-size: 17px;
+    line-height: 1.7;
+    margin-bottom: 28px;
+}
+
+.game-buy-button {
+    display: inline-block;
+    background: #9379ec;
+    color: white;
+    padding: 13px 27px;
+    border-radius: 9px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.game-buy-button:hover {
+    background: #a991ff;
+    transform: translateY(-2px);
+}
+
+.game-gallery-section {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 35px 0;
+}
+
+.game-gallery {
+    display: flex;
+    gap: 18px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    flex: 1;
+}
+
+.game-gallery::-webkit-scrollbar {
+    display: none;
+}
+
+.game-gallery img,
+.game-gallery video {
+    flex: 0 0 280px;
+    width: 280px;
+    height: 175px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 1px solid #9379ec;
+    background: #1b172b;
+}
+
+.gallery-arrow {
+    flex-shrink: 0;
+    width: 43px;
+    height: 43px;
+    border: none;
+    border-radius: 10px;
+    background: #9379ec;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.gallery-arrow:hover {
+    background: #a991ff;
+}
+
+.game-intro {
+    text-align: center;
+    max-width: 750px;
+    margin: 65px auto 55px;
+    padding: 0 20px;
+}
+
+.game-intro .section-label {
+    color: #9379ec;
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: 600;
+    margin-bottom: 13px;
+}
+
+.game-intro p:not(.section-label) {
+    color: #aaa5b8;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.game-about-section {
+    margin: 0 auto;
+    max-width: 1000px;
+    padding: 0 20px;
+}
+
+.game-about-section h2 {
+    text-align: center;
+    color: #eeeaf7;
+    font-size: 25px;
+    margin-bottom: 22px;
+}
+
+.game-about-card {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    background: #1b172b;
+    border: 1px solid #383047;
+    border-radius: 14px;
+    padding: 25px;
+}
+
+.game-about-card img {
+    width: 230px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.game-about-card p {
+    color: #aaa5b8;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+@media (max-width: 650px) {
+    .game-detail-hero {
+        min-height: 350px;
+    }
+
+    .game-gallery img,
+    .game-gallery video {
+        flex-basis: 230px;
+        width: 230px;
+        height: 145px;
+    }
+
+    .game-about-card {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .game-about-card img {
+        width: 100%;
+        height: 200px;
+    }
+}
