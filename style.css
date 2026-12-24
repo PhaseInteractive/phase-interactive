@@ -1064,7 +1064,6 @@ nav a.selected::after {
     display: flex;
     align-items: center;
     gap: 12px;
-
     max-width: 1100px;
     width: 88%;
     margin: 55px auto;
@@ -1075,7 +1074,6 @@ nav a.selected::after {
     flex: 1;
     min-width: 0;
     gap: 0;
-
     overflow-x: auto;
     scroll-behavior: smooth;
     scroll-snap-type: x mandatory;
@@ -1086,34 +1084,30 @@ nav a.selected::after {
     display: none;
 }
 
-.game-gallery img,
-.game-gallery video {
+.gallery-placeholder {
     flex: 0 0 100%;
     width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 9;
-    max-height: 520px;
-    object-fit: cover;
-
-    scroll-snap-align: start;
-
-    border-radius: 12px;
-    border: 1px solid #9379ec;
-    background: #1b172b;
+    height: 480px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     box-sizing: border-box;
+    background: #1b172b;
+    border: 1px solid #9379ec;
+    border-radius: 12px;
+    color: #817995;
+    font-size: 20px;
+    scroll-snap-align: start;
 }
 
 .gallery-arrow {
     flex-shrink: 0;
     width: 46px;
     height: 46px;
-
     border: none;
     border-radius: 10px;
-
     background: #9379ec;
     color: white;
-
     font-size: 20px;
     cursor: pointer;
     transition: 0.2s;
@@ -1146,9 +1140,9 @@ nav a.selected::after {
 }
 
 .game-about-section {
-    max-width: 1100px;
+    max-width: 1200px;
     width: 88%;
-    margin: 65px auto 0;
+    margin: 80px auto 0;
     padding: 0;
 }
 
@@ -1163,18 +1157,20 @@ nav a.selected::after {
 .game-about-section h2 {
     text-align: left;
     color: white;
-    font-size: 38px;
-    margin: 0 0 25px;
+    font-size: 40px;
+    margin: 0 0 28px;
 }
 
 .game-about-card {
-    display: block;
-    padding: 30px;
-
+    width: 100%;
+    min-height: 230px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    padding: 45px;
     background: linear-gradient(135deg, #211a38, #171421);
     border: 1px solid rgba(147, 121, 236, 0.3);
     border-radius: 15px;
-
     transition: background 0.2s ease, border-color 0.2s ease;
 }
 
@@ -1184,10 +1180,11 @@ nav a.selected::after {
 }
 
 .game-about-card p {
-    color: #aaa5b8;
-    font-size: 16px;
-    line-height: 1.8;
+    color: #c4bfd0;
+    font-size: 17px;
+    line-height: 1.9;
     margin: 0;
+    width: 100%;
 }
 @media (max-width: 650px) {
 
@@ -1227,15 +1224,20 @@ nav a.selected::after {
         font-size: 16px;
     }
 
+    .gallery-placeholder {
+        height: 260px;
+    }
+    
     .game-about-section {
         width: 90%;
     }
-
+    
     .game-about-section h2 {
         font-size: 30px;
     }
-
+    
     .game-about-card {
-        padding: 22px;
+        min-height: 180px;
+        padding: 25px;
     }
 }
