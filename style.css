@@ -1096,6 +1096,8 @@ nav a.selected::after {
     background-image: linear-gradient(rgba(15, 10, 30, 0.45), rgba(15, 10, 30, 0.45)), url("Contact page pixel art.png");
 }
 
+#games,
+#devlog,
 #contact {
     min-height: 100vh;
     box-sizing: border-box;
