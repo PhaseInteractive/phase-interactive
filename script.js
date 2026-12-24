@@ -10,6 +10,74 @@ const observer = new IntersectionObserver(function(entries) {
     threshold: 0.12
 });
 
+
+const games = {
+    riverside: {
+        title: "Riverside",
+        description: "Explore a vast open world, fish for exclusive fish, trade with NPCs, and make a life along the riverside.",
+        buyLink: "YOUR-RIVERSIDE-ITCH-IO-LINK",
+        hero: "images/riverside-hero.png",
+        gallery: [
+            "images/riverside-1.png",
+            "images/riverside-2.png",
+            "images/riverside-3.png",
+            "images/riverside-4.png"
+        ],
+        tagline: "A WORLD WAITING TO BE DISCOVERED",
+        intro: "Discover a peaceful world filled with secrets, unique characters, and adventures waiting around every corner.",
+        aboutImage: "images/riverside-about.png",
+        aboutText: "Riverside is an open-world RPG where you can fish, trade with NPCs, explore new locations, and build your own life along the river. Discover hidden secrets, meet new characters, and explore the world at your own pace."
+    },
+
+    miningSimulator: {
+        title: "Mining Simulator",
+        description: "YOUR MINING SIMULATOR DESCRIPTION",
+        buyLink: "YOUR-MINING-SIMULATOR-ITCH-IO-LINK",
+        hero: "images/mining-hero.png",
+        gallery: [
+            "images/mining-1.png",
+            "images/mining-2.png",
+            "images/mining-3.png"
+        ],
+        tagline: "YOUR TAGLINE",
+        intro: "YOUR INTRODUCTION",
+        aboutImage: "images/mining-about.png",
+        aboutText: "YOUR ABOUT TEXT"
+    }
+};
+
+function openGame(gameId) {
+    const game = games[gameId];
+
+    if (!game) return;
+
+    document.getElementById("game-title").textContent = game.title;
+    document.getElementById("game-description").textContent = game.description;
+    document.getElementById("game-buy-button").href = game.buyLink;
+
+    document.getElementById("game-hero").style.backgroundImage =
+        `linear-gradient(rgba(15, 11, 25, 0.25), rgba(15, 11, 25, 0.75)), url('${game.hero}')`;
+
+    document.getElementById("game-tagline").textContent = game.tagline;
+    document.getElementById("game-intro").textContent = game.intro;
+    document.getElementById("game-about-image").src = game.aboutImage;
+    document.getElementById("game-about-text").textContent = game.aboutText;
+
+    const gallery = document.getElementById("game-gallery");
+    gallery.innerHTML = "";
+
+    game.gallery.forEach(function(image) {
+        const img = document.createElement("img");
+        img.src = image;
+        img.alt = game.title + " screenshot";
+        gallery.appendChild(img);
+    });
+
+    sessionStorage.setItem("currentGame", gameId);
+    window.location.hash = "game-detail";
+}
+
+
 function updatePage() {
     let currentPage = window.location.hash.substring(1);
 
@@ -19,11 +87,19 @@ function updatePage() {
         "about",
         "devlog",
         "contact",
-        "riverside"
+        "game-detail"
     ];
 
     if (!validPages.includes(currentPage)) {
         currentPage = "home";
+    }
+
+    if (currentPage === "game-detail") {
+        const gameId = sessionStorage.getItem("currentGame");
+
+        if (!gameId || !games[gameId]) {
+            currentPage = "games";
+        }
     }
 
     window.scrollTo(0, 0);
@@ -56,20 +132,6 @@ function updatePage() {
 window.addEventListener("hashchange", updatePage);
 
 updatePage();
-
-document.querySelectorAll(".about-button").forEach(function(button) {
-    button.addEventListener("click", function() {
-        const paragraph = button.previousElementSibling;
-
-        paragraph.classList.toggle("expanded");
-
-        if (paragraph.classList.contains("expanded")) {
-            button.textContent = "Read Less ↑";
-        } else {
-            button.textContent = "Read More ↓";
-        }
-    });
-});
 
 document.querySelectorAll(".about-button").forEach(function(button) {
     button.addEventListener("click", function() {
