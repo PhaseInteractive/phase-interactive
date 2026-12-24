@@ -19,7 +19,7 @@ function updatePage() {
         "about",
         "devlog",
         "contact",
-        "star-explorer"
+        "riverside"
     ];
 
     if (!validPages.includes(currentPage)) {
