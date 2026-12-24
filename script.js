@@ -18,12 +18,7 @@ const games = {
         buyLink: "YOUR-RIVERSIDE-ITCH-IO-LINK",
         demoLink: "YOUR-RIVERSIDE-DEMO-LINK",
         hero: "images/riverside-hero.png",
-        gallery: [
-            "images/riverside-1.png",
-            "images/riverside-2.png",
-            "images/riverside-3.png",
-            "images/riverside-4.png"
-        ],
+        gallery: [1, 2, 3],
         tagline: "A WORLD WAITING TO BE DISCOVERED",
         intro: "Discover a peaceful world filled with secrets, unique characters, and adventures waiting around every corner.",
         aboutImage: "images/riverside-about.png",
@@ -36,11 +31,7 @@ const games = {
         buyLink: "YOUR-MINING-SIMULATOR-ITCH-IO-LINK",
         demoLink: "YOUR-MINING-SIMULATOR-DEMO-LINK",
         hero: "images/mining-hero.png",
-        gallery: [
-            "images/mining-1.png",
-            "images/mining-2.png",
-            "images/mining-3.png"
-        ],
+        gallery: [1, 2, 3],
         tagline: "YOUR TAGLINE",
         intro: "YOUR INTRODUCTION",
         aboutImage: "images/mining-about.png",
@@ -64,12 +55,12 @@ function openGame(gameId) {
 
     const gallery = document.getElementById("game-gallery");
     gallery.innerHTML = "";
-
-    game.gallery.forEach(function(image) {
-        const img = document.createElement("img");
-        img.src = image;
-        img.alt = game.title + " screenshot";
-        gallery.appendChild(img);
+    
+    game.gallery.forEach(function(number) {
+        const slot = document.createElement("div");
+        slot.className = "gallery-placeholder";
+        slot.textContent = "Screenshot " + number;
+        gallery.appendChild(slot);
     });
 
     sessionStorage.setItem("currentGame", gameId);
