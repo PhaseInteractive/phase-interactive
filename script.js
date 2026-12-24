@@ -60,9 +60,6 @@ function openGame(gameId) {
 
     document.getElementById("game-hero").style.backgroundImage =
         `linear-gradient(rgba(15, 11, 25, 0.25), rgba(15, 11, 25, 0.75)), url('${game.hero}')`;
-
-    document.getElementById("game-tagline").textContent = game.tagline;
-    document.getElementById("game-intro").textContent = game.intro;
     document.getElementById("game-about-text").textContent = game.aboutText;
 
     const gallery = document.getElementById("game-gallery");
