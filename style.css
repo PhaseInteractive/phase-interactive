@@ -992,13 +992,11 @@ nav a.selected::after {
     background-size: cover;
     background-repeat: no-repeat;
     border-bottom: 2px solid #9379ec;
-
     display: flex;
     align-items: center;
-    justify-content: flex-start;
-
+    justify-content: center;
     padding: 65px 6%;
-    text-align: left;
+    text-align: center;
 }
 
 .game-detail-hero-content {
@@ -1006,10 +1004,12 @@ nav a.selected::after {
     width: 100%;
 }
 
-.game-detail-hero h1 {
-    font-size: clamp(38px, 6vw, 65px);
-    color: white;
-    margin: 0 0 15px;
+.game-detail-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
 }
 
 .game-detail-hero p {
@@ -1140,52 +1140,47 @@ nav a.selected::after {
 }
 
 .game-about-section {
-    max-width: 1200px;
-    width: 88%;
-    margin: 80px auto 0;
+    max-width: 1350px;
+    width: 92%;
+    margin: 100px auto 0;
     padding: 0;
 }
 
 .game-about-section .section-label {
     color: #9379ec;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: bold;
     letter-spacing: 3px;
-    margin: 0 0 12px;
+    margin: 0 0 14px;
 }
 
 .game-about-section h2 {
     text-align: left;
     color: white;
-    font-size: 40px;
-    margin: 0 0 28px;
+    font-size: 44px;
+    margin: 0 0 32px;
 }
 
 .game-about-card {
     width: 100%;
-    min-height: 230px;
+    min-height: 320px;
     box-sizing: border-box;
     display: flex;
     align-items: center;
-    padding: 45px;
+    padding: 60px;
     background: linear-gradient(135deg, #211a38, #171421);
     border: 1px solid rgba(147, 121, 236, 0.3);
     border-radius: 15px;
-    transition: background 0.2s ease, border-color 0.2s ease;
-}
-
-.game-about-card:hover {
-    background: linear-gradient(135deg, #30234e, #201a32);
-    border-color: rgba(147, 121, 236, 0.6);
 }
 
 .game-about-card p {
     color: #c4bfd0;
-    font-size: 17px;
-    line-height: 1.9;
+    font-size: 19px;
+    line-height: 2;
     margin: 0;
     width: 100%;
 }
+
 @media (max-width: 650px) {
 
     .game-detail-hero {
