@@ -1069,5 +1069,32 @@ nav a.selected::after {
   margin-left: 0;
 }
 
+.page {
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+#home {
+    background-image: linear-gradient(rgba(15, 10, 30, 0.45), rgba(15, 10, 30, 0.45)), url("images/home-background.png");
+}
+
+#games {
+    background-image: linear-gradient(rgba(15, 10, 30, 0.45), rgba(15, 10, 30, 0.45)), url("images/games-background.png");
+}
+
+#about {
+    background-image: linear-gradient(rgba(15, 10, 30, 0.45), rgba(15, 10, 30, 0.45)), url("images/about-background.png");
+}
+
+#devlog {
+    background-image: linear-gradient(rgba(15, 10, 30, 0.45), rgba(15, 10, 30, 0.45)), url("images/devlog-background.png");
+}
+
+#contact {
+    background-image: linear-gradient(rgba(15, 10, 30, 0.45), rgba(15, 10, 30, 0.45)), url("images/contact-background.png");
+}
+
 
 
