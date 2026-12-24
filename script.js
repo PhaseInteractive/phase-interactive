@@ -25,6 +25,8 @@ function updatePage() {
         currentPage = "home";
     }
 
+    window.scrollTo(0, 0);
+
     document.querySelectorAll(".page").forEach(function(page) {
         if (page.id === currentPage) {
             page.classList.add("visible");
