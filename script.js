@@ -36,6 +36,12 @@ function updatePage() {
 
   });
 
+  observer.disconnect();
+
+  document.querySelectorAll(".page.visible .reveal").forEach(function(element) {
+      observer.observe(element);
+  });
+
 }
 
 window.addEventListener("hashchange", updatePage);
