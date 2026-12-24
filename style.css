@@ -1077,11 +1077,11 @@ nav a.selected::after {
 }
 
 #home {
-    background-image: linear-gradient(rgba(15, 10, 30, 0.45), rgba(15, 10, 30, 0.45)), url("Devlogs and games pixel art.png");
+    background-image: linear-gradient(rgba(15, 10, 30, 0.45), rgba(15, 10, 30, 0.45)), url("Devlogs and games pixel art.png.jpeg");
 }
 
 #games {
-    background-image: linear-gradient(rgba(15, 10, 30, 0.45), rgba(15, 10, 30, 0.45)), url("Devlogs and games pixel art.png");
+    background-image: linear-gradient(rgba(15, 10, 30, 0.45), rgba(15, 10, 30, 0.45)), url("Devlogs and games pixel art.png.jpeg");
 }
 
 #about {
@@ -1089,7 +1089,7 @@ nav a.selected::after {
 }
 
 #devlog {
-    background-image: linear-gradient(rgba(15, 10, 30, 0.45), rgba(15, 10, 30, 0.45)), url("Devlogs and games pixel art.png");
+    background-image: linear-gradient(rgba(15, 10, 30, 0.45), rgba(15, 10, 30, 0.45)), url("Devlogs and games pixel art.png.jpeg");
 }
 
 #contact {
