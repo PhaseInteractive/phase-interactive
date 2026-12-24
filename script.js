@@ -63,7 +63,6 @@ function openGame(gameId) {
 
     document.getElementById("game-tagline").textContent = game.tagline;
     document.getElementById("game-intro").textContent = game.intro;
-    document.getElementById("game-about-image").src = game.aboutImage;
     document.getElementById("game-about-text").textContent = game.aboutText;
 
     const gallery = document.getElementById("game-gallery");
