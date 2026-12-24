@@ -1077,23 +1077,23 @@ nav a.selected::after {
 }
 
 #home {
-    background-image: linear-gradient(rgba(15, 10, 30, 0.45), rgba(15, 10, 30, 0.45)), url("images/home-background.png");
+    background-image: linear-gradient(rgba(15, 10, 30, 0.45), rgba(15, 10, 30, 0.45)), url("Devlogs and games pixel art.png");
 }
 
 #games {
-    background-image: linear-gradient(rgba(15, 10, 30, 0.45), rgba(15, 10, 30, 0.45)), url("images/games-background.png");
+    background-image: linear-gradient(rgba(15, 10, 30, 0.45), rgba(15, 10, 30, 0.45)), url("Devlogs and games pixel art.png");
 }
 
 #about {
-    background-image: linear-gradient(rgba(15, 10, 30, 0.45), rgba(15, 10, 30, 0.45)), url("images/about-background.png");
+    background-image: linear-gradient(rgba(15, 10, 30, 0.45), rgba(15, 10, 30, 0.45)), url("About page pixel art.png");
 }
 
 #devlog {
-    background-image: linear-gradient(rgba(15, 10, 30, 0.45), rgba(15, 10, 30, 0.45)), url("images/devlog-background.png");
+    background-image: linear-gradient(rgba(15, 10, 30, 0.45), rgba(15, 10, 30, 0.45)), url("Devlogs and games pixel art.png");
 }
 
 #contact {
-    background-image: linear-gradient(rgba(15, 10, 30, 0.45), rgba(15, 10, 30, 0.45)), url("images/contact-background.png");
+    background-image: linear-gradient(rgba(15, 10, 30, 0.45), rgba(15, 10, 30, 0.45)), url("Contact page pixel art.png");
 }
 
 
