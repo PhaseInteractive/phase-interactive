@@ -1146,41 +1146,49 @@ nav a.selected::after {
 }
 
 .game-about-section {
-    margin: 0 auto;
-    max-width: 1000px;
-    padding: 0 20px;
+    max-width: 1100px;
+    width: 88%;
+    margin: 65px auto 0;
+    padding: 0;
+}
+
+.game-about-section .section-label {
+    color: #9379ec;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin: 0 0 12px;
 }
 
 .game-about-section h2 {
-    text-align: center;
-    color: #eeeaf7;
-    font-size: 25px;
-    margin-bottom: 22px;
+    text-align: left;
+    color: white;
+    font-size: 38px;
+    margin: 0 0 25px;
 }
 
 .game-about-card {
-    display: flex;
-    align-items: center;
-    gap: 28px;
-    background: #1b172b;
-    border: 1px solid #383047;
-    border-radius: 14px;
-    padding: 25px;
+    display: block;
+    padding: 30px;
+
+    background: linear-gradient(135deg, #211a38, #171421);
+    border: 1px solid rgba(147, 121, 236, 0.3);
+    border-radius: 15px;
+
+    transition: background 0.2s ease, border-color 0.2s ease;
 }
 
-.game-about-card img {
-    width: 230px;
-    height: 180px;
-    object-fit: cover;
-    border-radius: 10px;
+.game-about-card:hover {
+    background: linear-gradient(135deg, #30234e, #201a32);
+    border-color: rgba(147, 121, 236, 0.6);
 }
 
 .game-about-card p {
     color: #aaa5b8;
-    font-size: 15px;
+    font-size: 16px;
     line-height: 1.8;
+    margin: 0;
 }
-
 @media (max-width: 650px) {
     .game-detail-hero {
         min-height: 350px;
