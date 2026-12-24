@@ -64,7 +64,8 @@ const observer = new IntersectionObserver(function(entries) {
     entries.forEach(function(entry) {
         if (entry.isIntersecting) {
             entry.target.classList.add("visible");
-            observer.unobserve(entry.target);
+        } else {
+            entry.target.classList.remove("visible");
         }
     });
 }, {
