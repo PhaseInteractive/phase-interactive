@@ -46,6 +46,19 @@ const games = {
         intro: "YOUR INTRODUCTION",
         aboutImage: "images/mining-about.png",
         aboutText: "Miner's Tomb is a mysterious mining simulator where adventure, exploration, and danger await beneath the surface. Venture deep underground to mine valuable resources, sell your discoveries for coins, and upgrade your equipment to reach even greater depths. But there's more to these mines than meets the eye. Miners have been mysteriously disappearing, leaving behind unanswered questions and dark secrets waiting to be uncovered. As you progress, embark on a thrilling journey to uncover the truth behind these strange disappearances. Will you solve the mystery, or become another miner lost to the depths?"
+    },
+    clashDerby: {
+        status: "incomplete",
+        title: "Clash Derby",
+        description: "Race through action-packed levels, battle opponents with powerful weapons, upgrade and customize your cars, unlock exclusive rewards, and dominate the competition in career mode or multiplayer.",
+        buyLink: "YOUR-CLASH-DERBY-ITCH-IO-LINK",
+        demoLink: "YOUR-CLASH-DERBY-DEMO-LINK",
+        hero: "images/clash-hero.png",
+        gallery: [1, 2, 3, 4, 5, 6, 7],
+        tagline: "YOUR TAGLINE",
+        intro: "YOUR INTRODUCTION",
+        aboutImage: "images/clash-about.png",
+        aboutText: "Enter an action-packed 2D racing game where speed, destruction, and competition come together in a world of endless possibilities. Race through exciting levels, battle opponents with powerful weapons, and customize your cars with unique upgrades and defenses. Take on challenging NPCs in career mode or compete against real players in multiplayer as you fight your way to victory. Earn money by winning races, completing quests, destroying opponents, and performing incredible tricks. Unlock new cars, discover powerful upgrades through chests, and build the ultimate racing machine. Progress through seasonal reward passes to earn exclusive items, valuable tokens, and limited-time upgrades. Whether you're chasing victory, collecting rare cars, or dominating the competition with unstoppable weapons, every race brings new opportunities. Upgrade your ride, master the tracks, and prove you have what it takes to become the ultimate champion."
     }
 };
 
