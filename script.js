@@ -361,4 +361,3 @@ document.querySelector(".gallery-next").addEventListener("click", function() {
         updateGallery();
     }
 });
-allery);
