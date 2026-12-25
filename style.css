@@ -1640,3 +1640,20 @@ nav a {
     margin-bottom: 0;
     align-self: flex-start;
 }
+
+@media (max-width: 650px) {
+    .contact-icon {
+        width: 42px;
+        height: 42px;
+        flex: 0 0 42px;
+    }
+
+    .contact-icon img {
+        display: block;
+        width: 32px;
+        height: 32px;
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+    }
+}
