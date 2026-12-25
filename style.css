@@ -122,11 +122,11 @@ nav a.selected::after {
 #home {
     padding: 0;
     width: 100%;
-    background-image: linear-gradient(rgba(15, 10, 30, 0.45), rgba(15, 10, 30, 0.45)), url("Devlogs and games pixel art.png.jpeg");
+    background-image: linear-gradient(rgba(15, 10, 30, 0.45), rgba(15, 10, 30, 0.45)), url("Water pixel art.png");
 }
 
 #games {
-    background-image: linear-gradient(rgba(15, 10, 30, 0.45), rgba(15, 10, 30, 0.45)), url("Devlogs and games pixel art.png.jpeg");
+    background-image: linear-gradient(rgba(15, 10, 30, 0.45), rgba(15, 10, 30, 0.45)), url("Evergreen pixel art.png");
 }
 
 #about {
@@ -138,7 +138,7 @@ nav a.selected::after {
 }
 
 #contact {
-    background-image: linear-gradient(rgba(15, 10, 30, 0.45), rgba(15, 10, 30, 0.45)), url("Contact page pixel art.png");
+    background-image: linear-gradient(rgba(15, 10, 30, 0.45), rgba(15, 10, 30, 0.45)), url("River pixel art.png");
 }
 
 #games,
@@ -982,6 +982,14 @@ nav a.selected::after {
 
 .game-detail-page {
     padding: 0 0 100px;
+    background-image:
+        linear-gradient(rgba(15, 10, 30, 0.45), rgba(15, 10, 30, 0.45)),
+        url("Cliff pixel art.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
 }
 
 .game-detail-hero {
@@ -1548,8 +1556,15 @@ nav a {
 .devlog-article-page {
     max-width: none;
     padding: 75px 7% 110px;
-}
+    background-image:
+        linear-gradient(rgba(15, 10, 30, 0.45), rgba(15, 10, 30, 0.45)),
+        url("Tree pixel art.png");
 
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
 .devlog-article-header {
     max-width: 1200px;
     margin-bottom: 45px;
