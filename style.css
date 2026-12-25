@@ -914,6 +914,7 @@ nav a.selected::after {
 
     .games-grid,
     .home-games-grid,
+    .home-feature-grid,
     .team-list {
         grid-template-columns: 1fr;
     }
