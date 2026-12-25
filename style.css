@@ -1297,7 +1297,8 @@ nav a {
 }
 
 .devlog-art {
-    height: 360px;
+    height: 220px;
+    overflow: hidden;
 }
 
 .devlog-info {
@@ -1678,4 +1679,9 @@ nav a {
     object-fit: contain;
 }
 
-
+.devlog-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
