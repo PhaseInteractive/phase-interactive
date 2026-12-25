@@ -1,3 +1,4 @@
+
 const observer = new IntersectionObserver(function(entries) {
     entries.forEach(function(entry) {
         if (entry.isIntersecting) {
@@ -12,7 +13,6 @@ const observer = new IntersectionObserver(function(entries) {
 
 let currentGalleryIndex = 1;
 let galleryTrack = null;
-
 
 const games = {
     riverside: {
@@ -45,45 +45,32 @@ const games = {
 function updateGallery() {
     if (!galleryTrack) return;
 
-    const firstSlide = galleryTrack.querySelector(".gallery-slide");
-    if (!firstSlide) return;
-
-    const slideWidth = firstSlide.offsetWidth;
-    const gap = parseFloat(getComputedStyle(galleryTrack).gap) || 0;
-
-    const offset = (slideWidth + gap) * currentGalleryIndex;
-
-    galleryTrack.style.transform = `translateX(-${offset}px)`;
-}
-
-function updateGallery() {
-    if (!galleryTrack) return;
-
     const gallery = document.getElementById("game-gallery");
-    const firstSlide = galleryTrack.querySelector(".gallery-slide");
-
-    if (!gallery || !firstSlide) return;
+    if (!gallery) return;
 
     const gap = parseFloat(getComputedStyle(galleryTrack).gap) || 0;
     const slideWidth = (gallery.clientWidth - gap * 4) / 5;
+
+    if (slideWidth <= 0) return;
+
     galleryTrack.querySelectorAll(".gallery-slide").forEach(function(slide) {
         slide.style.flex = `0 0 ${slideWidth}px`;
         slide.style.width = `${slideWidth}px`;
     });
-    const offset = (slideWidth + gap) * currentGalleryIndex;
 
+    const maximumIndex = Math.max(0, galleryTrack.children.length - 5);
+    currentGalleryIndex = Math.min(currentGalleryIndex, maximumIndex);
+
+    const offset = (slideWidth + gap) * currentGalleryIndex;
     galleryTrack.style.transform = `translateX(-${offset}px)`;
 }
 
-
 function renderGame(gameId) {
     const game = games[gameId];
-
     if (!game) return;
 
     document.getElementById("game-title").textContent = game.title;
     document.getElementById("game-description").textContent = game.description;
-
     document.getElementById("game-buy-button").href = game.buyLink;
     document.getElementById("game-demo-button").href = game.demoLink;
 
@@ -93,12 +80,10 @@ function renderGame(gameId) {
     document.getElementById("game-about-text").textContent = game.aboutText;
 
     const gallery = document.getElementById("game-gallery");
-
     gallery.innerHTML = "";
 
     galleryTrack = document.createElement("div");
     galleryTrack.className = "gallery-track";
-
     gallery.appendChild(galleryTrack);
 
     game.gallery.forEach(function(item, index) {
@@ -107,10 +92,8 @@ function renderGame(gameId) {
 
         if (typeof item === "string") {
             const img = document.createElement("img");
-
             img.src = item;
             img.alt = game.title + " screenshot " + (index + 1);
-
             slide.appendChild(img);
         } else {
             slide.classList.add("gallery-placeholder");
@@ -119,25 +102,19 @@ function renderGame(gameId) {
 
         galleryTrack.appendChild(slide);
     });
-    
+
     currentGalleryIndex = 1;
 
-    requestAnimationFrame(function() {
-        updateGallery();
-    });
+    requestAnimationFrame(updateGallery);
 }
-
 
 function openGame(gameId) {
     if (!games[gameId]) return;
 
     sessionStorage.setItem("currentGame", gameId);
-
     renderGame(gameId);
-
     window.location.hash = "game-detail";
 }
-
 
 function updatePage() {
     let currentPage = window.location.hash.substring(1);
@@ -157,7 +134,7 @@ function updatePage() {
 
     if (currentPage === "game-detail") {
         const gameId = sessionStorage.getItem("currentGame");
-    
+
         if (!gameId || !games[gameId]) {
             currentPage = "games";
         } else {
@@ -190,16 +167,20 @@ function updatePage() {
     document.querySelectorAll(".page.visible .reveal").forEach(function(element) {
         observer.observe(element);
     });
+
+    if (currentPage === "game-detail") {
+        requestAnimationFrame(updateGallery);
+    }
 }
 
 window.addEventListener("hashchange", updatePage);
+window.addEventListener("resize", updateGallery);
 
 updatePage();
 
 document.querySelectorAll(".about-button").forEach(function(button) {
     button.addEventListener("click", function() {
         const paragraph = button.previousElementSibling;
-
         paragraph.classList.toggle("expanded");
 
         if (paragraph.classList.contains("expanded")) {
@@ -211,27 +192,20 @@ document.querySelectorAll(".about-button").forEach(function(button) {
 });
 
 document.querySelector(".gallery-prev").addEventListener("click", function() {
-    if (!galleryTrack) return;
+    if (!galleryTrack || currentGalleryIndex <= 0) return;
 
-    if (currentGalleryIndex > 0) {
-        currentGalleryIndex--;
-        updateGallery();
-    }
+    currentGalleryIndex--;
+    updateGallery();
 });
-
 
 document.querySelector(".gallery-next").addEventListener("click", function() {
     if (!galleryTrack) return;
 
-    const totalSlides = galleryTrack.children.length;
-
-    // Stop when the final five screenshots are visible.
-    const maximumIndex = Math.max(0, totalSlides - 5);
+    const maximumIndex = Math.max(0, galleryTrack.children.length - 5);
 
     if (currentGalleryIndex < maximumIndex) {
         currentGalleryIndex++;
         updateGallery();
     }
 });
-
-window.addEventListener("resize", updateGallery);
+allery);
