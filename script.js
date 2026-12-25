@@ -110,7 +110,7 @@ function renderDevlogCards() {
         const image = document.createElement("img");
         image.src = article.image;
         image.alt = article.title;
-        image.className = "devlog-logo";
+        image.className = "devlog-photo";
 
         art.appendChild(image);
 
