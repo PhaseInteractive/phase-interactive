@@ -350,37 +350,3 @@ document.querySelector(".gallery-next").addEventListener("click", function() {
         updateGallery();
     }
 });
-
-const themeToggle = document.getElementById("theme-toggle");
-
-let savedTheme = localStorage.getItem("phaseTheme");
-
-if (savedTheme === "light") {
-    document.body.classList.add("light-theme");
-}
-
-function updateThemeButton() {
-    if (document.body.classList.contains("light-theme")) {
-        themeToggle.textContent = "☾";
-        themeToggle.setAttribute("aria-label", "Switch to dark mode");
-        themeToggle.title = "Switch to dark mode";
-    } else {
-        themeToggle.textContent = "☀";
-        themeToggle.setAttribute("aria-label", "Switch to light mode");
-        themeToggle.title = "Switch to light mode";
-    }
-}
-
-updateThemeButton();
-
-themeToggle.addEventListener("click", function() {
-    document.body.classList.toggle("light-theme");
-
-    if (document.body.classList.contains("light-theme")) {
-        localStorage.setItem("phaseTheme", "light");
-    } else {
-        localStorage.setItem("phaseTheme", "dark");
-    }
-
-    updateThemeButton();
-});
