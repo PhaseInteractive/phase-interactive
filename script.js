@@ -42,6 +42,149 @@ const games = {
     }
 };
 
+const devlogs = [
+    {
+        id: "character-sprites",
+        category: "MAJOR UPDATE",
+        date: "DATE HERE",
+        title: "New Character Sprites!",
+        preview: "We've finished creating our new character sprites! Take a look at the latest additions to our games...",
+        image: "Phase-Interactive-Logo.svg",
+        content: [
+            "This is where the full article begins. Write your introduction here.",
+            "You can add another paragraph here to explain more about the update.",
+            "You can keep adding paragraphs for as long as the article needs."
+        ]
+    },
+
+    {
+        id: "building-the-world",
+        category: "DEVELOPMENT UPDATE",
+        date: "DATE HERE",
+        title: "Building the World",
+        preview: "We've been working on new areas, environments, and exploring ideas for our upcoming games...",
+        image: "Phase-Interactive-Logo.svg",
+        content: [
+            "This is where the full article about building the world goes.",
+            "Write about the environments, locations, and ideas you've been developing."
+        ]
+    },
+
+    {
+        id: "mining-progress",
+        category: "GAME UPDATE",
+        date: "DATE HERE",
+        title: "Mining Simulator Progress",
+        preview: "Development continues on Mining Simulator! Here's a look at some of the things we've been working on...",
+        image: "Phase-Interactive-Logo.svg",
+        content: [
+            "This is where the full Mining Simulator progress article goes.",
+            "Describe the new features, improvements, and other development progress."
+        ]
+    }
+];
+
+function renderDevlogCards() {
+    const list = document.getElementById("devlog-list");
+
+    if (!list) return;
+
+    list.innerHTML = "";
+
+    devlogs.forEach(function(article) {
+        const card = document.createElement("article");
+        card.className = "devlog-card reveal";
+
+        const art = document.createElement("div");
+        art.className = "devlog-art devlog-art-logo";
+
+        const image = document.createElement("img");
+        image.src = article.image;
+        image.alt = article.title;
+        image.className = "devlog-logo";
+
+        art.appendChild(image);
+
+        const info = document.createElement("div");
+        info.className = "devlog-info";
+
+        const meta = document.createElement("div");
+        meta.className = "devlog-meta";
+
+        const category = document.createElement("span");
+        category.className = "devlog-category";
+        category.textContent = article.category;
+
+        const date = document.createElement("time");
+        date.className = "devlog-date";
+        date.textContent = article.date;
+
+        meta.appendChild(category);
+        meta.appendChild(date);
+
+        const title = document.createElement("h3");
+        title.textContent = article.title;
+
+        const preview = document.createElement("p");
+        preview.textContent = article.preview;
+
+        const button = document.createElement("button");
+        button.className = "devlog-button";
+        button.type = "button";
+        button.textContent = "Read More →";
+
+        button.addEventListener("click", function() {
+            openDevlog(article.id);
+        });
+
+        info.appendChild(meta);
+        info.appendChild(title);
+        info.appendChild(preview);
+        info.appendChild(button);
+
+        card.appendChild(art);
+        card.appendChild(info);
+
+        list.appendChild(card);
+    });
+}
+
+
+function openDevlog(articleId) {
+    const article = devlogs.find(function(item) {
+        return item.id === articleId;
+    });
+
+    if (!article) return;
+
+    sessionStorage.setItem("currentDevlog", articleId);
+
+    window.location.hash = "devlog-article";
+}
+
+
+function renderDevlogArticle(articleId) {
+    const article = devlogs.find(function(item) {
+        return item.id === articleId;
+    });
+
+    if (!article) return false;
+
+    document.getElementById("article-title").textContent = article.title;
+    document.getElementById("article-date").textContent = article.date;
+
+    const content = document.getElementById("article-content");
+    content.innerHTML = "";
+
+    article.content.forEach(function(paragraph) {
+        const p = document.createElement("p");
+        p.textContent = paragraph;
+        content.appendChild(p);
+    });
+
+    return true;
+}
+
 function updateGallery() {
     if (!galleryTrack) return;
 
@@ -125,7 +268,8 @@ function updatePage() {
         "about",
         "devlog",
         "contact",
-        "game-detail"
+        "game-detail",
+        "devlog-article"
     ];
 
     if (!validPages.includes(currentPage)) {
@@ -139,6 +283,14 @@ function updatePage() {
             currentPage = "games";
         } else {
             renderGame(gameId);
+        }
+    }
+    
+    if (currentPage === "devlog-article") {
+        const articleId = sessionStorage.getItem("currentDevlog");
+    
+        if (!articleId || !renderDevlogArticle(articleId)) {
+            currentPage = "devlog";
         }
     }
 
@@ -176,6 +328,7 @@ function updatePage() {
 window.addEventListener("hashchange", updatePage);
 window.addEventListener("resize", updateGallery);
 
+renderDevlogCards();
 updatePage();
 
 document.querySelectorAll(".about-button").forEach(function(button) {
