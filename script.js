@@ -21,6 +21,7 @@ function getGalleryVisibleCount() {
 
 const games = {
     riverside: {
+        status: "incomplete",
         title: "Riverside",
         description: "Explore a vast open world, catch rare fish and exclusive sea creatures, trade with NPCs, uncover hidden secrets, and build your own life along the riverside.",
         buyLink: "YOUR-RIVERSIDE-ITCH-IO-LINK",
@@ -34,6 +35,7 @@ const games = {
     },
 
     miningSimulator: {
+        status: "incomplete",
         title: "Miners Tomb",
         description: "Venture deep underground, mine valuable resources, upgrade your gear, and uncover the dark secrets behind mysterious disappearances.",
         buyLink: "YOUR-MINING-SIMULATOR-ITCH-IO-LINK",
@@ -223,8 +225,19 @@ function renderGame(gameId) {
 
     document.getElementById("game-title").textContent = game.title;
     document.getElementById("game-description").textContent = game.description;
-    document.getElementById("game-buy-button").href = game.buyLink;
-    document.getElementById("game-demo-button").href = game.demoLink;
+    const buyButton = document.getElementById("game-buy-button");
+    const demoButton = document.getElementById("game-demo-button");
+    
+    if (game.status === "completed") {
+        buyButton.href = game.buyLink;
+        demoButton.href = game.demoLink;
+    
+        buyButton.style.display = "";
+        demoButton.style.display = "";
+    } else {
+        buyButton.style.display = "none";
+        demoButton.style.display = "none";
+    }
 
     document.getElementById("game-hero").style.backgroundImage =
         `linear-gradient(rgba(15, 11, 25, 0.25), rgba(15, 11, 25, 0.75)), url('${game.hero}')`;
