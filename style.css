@@ -1526,3 +1526,101 @@ nav a {
         padding: 30px;
     }
 }
+
+.devlog-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 15px;
+}
+
+.devlog-date {
+    color: #aaa5b8;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.devlog-info h3 {
+    margin-top: 0;
+}
+
+.devlog-article-page {
+    max-width: none;
+    padding: 75px 7% 110px;
+}
+
+.devlog-article-header {
+    max-width: 1200px;
+    margin-bottom: 45px;
+}
+
+.devlog-article-header h1 {
+    color: white;
+    font-size: clamp(42px, 6vw, 72px);
+    line-height: 1.12;
+    margin: 12px 0 20px;
+}
+
+.devlog-article-header time {
+    color: #aaa5b8;
+    font-size: 16px;
+}
+
+.devlog-article-content {
+    max-width: 1150px;
+}
+
+.devlog-article-content p {
+    color: #c4bfd0;
+    font-size: 18px;
+    line-height: 1.9;
+    margin: 0 0 25px;
+}
+
+.devlog-back-button {
+    display: inline-block;
+    margin-top: 30px;
+    color: #a58cf5;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 16px;
+    transition: color 0.2s ease;
+}
+
+.devlog-back-button:hover {
+    color: white;
+}
+
+@media (max-width: 650px) {
+    .devlog-article-page {
+        padding: 50px 6% 80px;
+    }
+
+    .devlog-article-header h1 {
+        font-size: 38px;
+    }
+
+    .devlog-article-content p {
+        font-size: 16px;
+    }
+}
+
+.about-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 230px;
+    box-sizing: border-box;
+    padding: 26px;
+}
+
+.about-card h2 {
+    margin-top: 0;
+}
+
+.about-button {
+    margin-top: auto;
+    padding-top: 12px;
+    margin-bottom: 0;
+    align-self: flex-start;
+}
