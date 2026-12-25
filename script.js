@@ -17,7 +17,7 @@ let galleryTrack = null;
 const games = {
     riverside: {
         title: "Riverside",
-        description: "Explore a vast open world, fish for exclusive fish, trade with NPCs, and make a life along the riverside.",
+        description: "Explore a vast open world, catch rare fish and exclusive sea creatures, trade with NPCs, uncover hidden secrets, and build your own life along the riverside.",
         buyLink: "YOUR-RIVERSIDE-ITCH-IO-LINK",
         demoLink: "YOUR-RIVERSIDE-DEMO-LINK",
         hero: "images/riverside-hero.png",
@@ -25,12 +25,12 @@ const games = {
         tagline: "A WORLD WAITING TO BE DISCOVERED",
         intro: "Discover a peaceful world filled with secrets, unique characters, and adventures waiting around every corner.",
         aboutImage: "images/riverside-about.png",
-        aboutText: "Riverside is an open-world RPG where you can fish, trade with NPCs, explore new locations, and build your own life along the river. Discover hidden secrets, meet new characters, and explore the world at your own pace."
+        aboutText: "Riverside is an immersive open-world RPG where adventure, exploration, and relaxation come together in a world filled with endless possibilities. Cast your line into beautiful rivers and discover a wide variety of fish and rare aquatic creatures waiting to be caught. Explore new locations, trade your valuable catches with NPCs, and meet unique characters along your journey. As you venture further into the world, uncover hidden secrets, discover exciting opportunities, and experience everything Riverside has to offer. Whether you're searching for the rarest creatures, exploring unfamiliar places, or simply enjoying the peaceful life by the water, your adventure is yours to shape. Take your time, follow your curiosity, and create your own story along the riverside."
     },
 
     miningSimulator: {
-        title: "Mining Simulator",
-        description: "YOUR MINING SIMULATOR DESCRIPTION",
+        title: "Miners Tomb",
+        description: "Venture deep underground, mine valuable resources, upgrade your gear, and uncover the dark secrets behind mysterious disappearances.",
         buyLink: "YOUR-MINING-SIMULATOR-ITCH-IO-LINK",
         demoLink: "YOUR-MINING-SIMULATOR-DEMO-LINK",
         hero: "images/mining-hero.png",
@@ -38,50 +38,46 @@ const games = {
         tagline: "YOUR TAGLINE",
         intro: "YOUR INTRODUCTION",
         aboutImage: "images/mining-about.png",
-        aboutText: "YOUR ABOUT TEXT"
+        aboutText: "Miner's Tomb is a mysterious mining simulator where adventure, exploration, and danger await beneath the surface. Venture deep underground to mine valuable resources, sell your discoveries for coins, and upgrade your equipment to reach even greater depths. But there's more to these mines than meets the eye. Miners have been mysteriously disappearing, leaving behind unanswered questions and dark secrets waiting to be uncovered. As you progress, embark on a thrilling journey to uncover the truth behind these strange disappearances. Will you solve the mystery, or become another miner lost to the depths?"
     }
 };
 
 const devlogs = [
     {
-        id: "character-sprites",
+        id: "Webpage Finished!",
         category: "MAJOR UPDATE",
-        date: "DATE HERE",
-        title: "New Character Sprites!",
-        preview: "We've finished creating our new character sprites! Take a look at the latest additions to our games...",
+        date: "12/24/2026",
+        title: "Webpage Finished!",
+        preview: "We're excited to announce that the official Phase Interactive website is finally complete! As a brand-new...",
         image: "Phase-Interactive-Logo.svg",
         content: [
-            "This is where the full article begins. Write your introduction here.",
-            "You can add another paragraph here to explain more about the update.",
-            "You can keep adding paragraphs for as long as the article needs."
+            We're excited to announce that the official Phase Interactive website is finally complete! As a brand-new independent game development studio, this marks one of our first major milestones and the beginning of an exciting journey.Phase Interactive was created with a simple goal: to develop unique, creative, and memorable gaming experiences. Although we're still in the early stages and haven't released any games yet, we have big ambitions for the future. We believe games should inspire curiosity, encourage exploration, and provide experiences that players can truly enjoy.Our new website is the first step toward making those ambitions a reality. It gives us a place to introduce ourselves, showcase our ideas, and share our progress as we begin our journey into game development.
+            
+            Explore Our Website We've designed our website to be simple, modern, and easy to navigate, with several sections dedicated to different aspects of Phase Interactive.
+            
+            Home: The starting point of our website, introducing visitors to Phase Interactive and our vision for creating immersive worlds, exciting adventures, and unique gaming experiences.
+            
+            Games: A dedicated section showcasing our planned projects, including Miner's Tomb and Riverside. Although neither game has been released yet, visitors can learn about their concepts, gameplay ideas, and what we hope to create.
+            
+            About: Learn more about who we are, our values, and our goals as a new independent game development studio. We're passionate about creativity, originality, and building games that offer something special.
+            
+            Devlog: Follow our development journey through announcements, progress reports, and behind-the-scenes updates. We hope to share both our achievements and the challenges we encounter as we learn and grow.
+            
+            Contact: A place for visitors to reach out with questions, suggestions, feedback, or anything else related to Phase Interactive.
+            
+            Our Vision for the Future
+            
+            While Phase Interactive is only just getting started, we're excited about the possibilities ahead. Our focus is on learning, experimenting with new ideas, and gradually turning our game concepts into playable experiences.We know that building games takes time, dedication, and plenty of trial and error. Rather than rushing to release something, we want to focus on creating experiences we're genuinely proud of.
+            
+            As we continue developing our projects, we'll use this website to share our progress, introduce new ideas, and keep everyone informed about what's happening behind the scenes.
+            
+            Just the Beginning
+            
+            Completing our website is an exciting first step, but there's still a long journey ahead. We may be a new studio with no released games yet, but we're determined to turn our ideas into reality.
+            
+            Thank you to everyone taking the time to discover Phase Interactive and learn about what we hope to accomplish. Welcome to Phase Interactive. Our journey starts here!
         ]
     },
-
-    {
-        id: "building-the-world",
-        category: "DEVELOPMENT UPDATE",
-        date: "DATE HERE",
-        title: "Building the World",
-        preview: "We've been working on new areas, environments, and exploring ideas for our upcoming games...",
-        image: "Phase-Interactive-Logo.svg",
-        content: [
-            "This is where the full article about building the world goes.",
-            "Write about the environments, locations, and ideas you've been developing."
-        ]
-    },
-
-    {
-        id: "mining-progress",
-        category: "GAME UPDATE",
-        date: "DATE HERE",
-        title: "Mining Simulator Progress",
-        preview: "Development continues on Mining Simulator! Here's a look at some of the things we've been working on...",
-        image: "Phase-Interactive-Logo.svg",
-        content: [
-            "This is where the full Mining Simulator progress article goes.",
-            "Describe the new features, improvements, and other development progress."
-        ]
-    }
 ];
 
 function renderDevlogCards() {
