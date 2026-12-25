@@ -1639,3 +1639,147 @@ nav a {
     margin-bottom: 0;
     align-self: flex-start;
 }
+
+.theme-toggle {
+    grid-column: 3;
+    justify-self: end;
+
+    width: 43px;
+    height: 43px;
+
+    border: 1px solid rgba(147, 121, 236, 0.4);
+    border-radius: 50%;
+
+    background: #211a38;
+    color: #f5d77b;
+
+    font-size: 22px;
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition: 0.25s ease;
+}
+
+.theme-toggle:hover {
+    background: #39245e;
+    transform: rotate(20deg);
+}
+
+body.light-theme {
+    background: #f3f0fa;
+    color: #211a32;
+}
+
+body.light-theme .topbar {
+    background: rgba(245, 242, 252, 0.95);
+}
+
+body.light-theme nav a {
+    color: #302644;
+}
+
+body.light-theme nav a:hover,
+body.light-theme nav a.selected {
+    color: #765bc9;
+}
+
+body.light-theme .theme-toggle {
+    background: #e5dcfa;
+    color: #765bc9;
+    border-color: #c8b9ed;
+}
+
+body.light-theme .theme-toggle:hover {
+    background: #d8cafa;
+}
+body.light-theme .game-card,
+body.light-theme .game-info,
+body.light-theme .home-game-card,
+body.light-theme .home-feature-card,
+body.light-theme .team-card,
+body.light-theme .devlog-card,
+body.light-theme .about-card {
+    background: #f8f6fd;
+    color: #211a32;
+    border-color: rgba(118, 91, 201, 0.25);
+}
+
+body.light-theme .game-info h2,
+body.light-theme .home-game-info h3,
+body.light-theme .home-feature-card h3,
+body.light-theme .team-info h3,
+body.light-theme .devlog-info h3,
+body.light-theme .about-card h2,
+body.light-theme .page-heading h1,
+body.light-theme .team-heading h1 {
+    color: #211a32;
+}
+
+body.light-theme .game-info p,
+body.light-theme .home-game-info p,
+body.light-theme .home-feature-card p,
+body.light-theme .team-info p,
+body.light-theme .devlog-info p,
+body.light-theme .about-card p,
+body.light-theme .page-description {
+    color: #625a70;
+}
+
+body.light-theme .contact-card,
+body.light-theme .home-contact {
+    background: #f8f6fd;
+    color: #211a32;
+    border-color: rgba(118, 91, 201, 0.25);
+}
+
+body.light-theme .contact-info h3,
+body.light-theme .home-contact h2 {
+    color: #211a32;
+}
+
+body.light-theme .contact-info p,
+body.light-theme .home-contact p:not(.section-label) {
+    color: #625a70;
+}
+
+body.light-theme .site-footer {
+    background: rgba(235, 230, 247, 0.95);
+    border-color: rgba(118, 91, 201, 0.2);
+}
+
+body.light-theme .footer-copyright,
+body.light-theme .footer-nav a {
+    color: #625a70;
+}
+
+body.light-theme .game-about-card {
+    background: linear-gradient(135deg, #f8f6fd, #e9e2f7);
+}
+
+body.light-theme .game-about-card p,
+body.light-theme .devlog-article-content p {
+    color: #40384e;
+}
+
+body.light-theme .game-about-section h2,
+body.light-theme .devlog-article-header h1 {
+    color: #211a32;
+}
+
+body.light-theme .devlog-article-header time {
+    color: #625a70;
+}
+body.light-theme .game-detail-hero h1,
+body.light-theme .game-detail-hero p,
+body.light-theme .home-hero-content p {
+    color: white;
+}
+@media (max-width: 900px) {
+    .theme-toggle {
+        grid-column: 1;
+        justify-self: center;
+    }
+}
