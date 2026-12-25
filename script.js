@@ -225,6 +225,16 @@ function renderGame(gameId) {
 
     document.getElementById("game-title").textContent = game.title;
     document.getElementById("game-description").textContent = game.description;
+    const statusLabel = document.getElementById("game-detail-status");
+
+    statusLabel.textContent = game.status === "completed"
+        ? "AVAILABLE NOW"
+        : "IN DEVELOPMENT";
+    document.querySelectorAll(`[data-game-status="${gameId}"]`).forEach(function(label) {
+        label.textContent = game.status === "completed"
+            ? "AVAILABLE NOW"
+            : "IN DEVELOPMENT";
+    });
     const buyButton = document.getElementById("game-buy-button");
     const demoButton = document.getElementById("game-demo-button");
     
