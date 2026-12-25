@@ -13,6 +13,11 @@ const observer = new IntersectionObserver(function(entries) {
 
 let currentGalleryIndex = 1;
 let galleryTrack = null;
+let galleryVisibleCount = null;
+
+function getGalleryVisibleCount() {
+    return window.matchMedia("(max-width: 650px)").matches ? 1 : 5;
+}
 
 const games = {
     riverside: {
@@ -180,8 +185,18 @@ function updateGallery() {
     const gallery = document.getElementById("game-gallery");
     if (!gallery) return;
 
+    const visibleCount = getGalleryVisibleCount();
     const gap = parseFloat(getComputedStyle(galleryTrack).gap) || 0;
-    const slideWidth = (gallery.clientWidth - gap * 4) / 5;
+    if (galleryVisibleCount !== visibleCount) {
+        galleryVisibleCount = visibleCount;
+
+        currentGalleryIndex = visibleCount === 1
+            ? Math.floor(galleryTrack.children.length / 2)
+            : 1;
+    }
+
+    const slideWidth =
+        (gallery.clientWidth - gap * (visibleCount - 1)) / visibleCount;
 
     if (slideWidth <= 0) return;
 
@@ -190,10 +205,15 @@ function updateGallery() {
         slide.style.width = `${slideWidth}px`;
     });
 
-    const maximumIndex = Math.max(0, galleryTrack.children.length - 5);
+    const maximumIndex = Math.max(
+        0,
+        galleryTrack.children.length - visibleCount
+    );
+
     currentGalleryIndex = Math.min(currentGalleryIndex, maximumIndex);
 
     const offset = (slideWidth + gap) * currentGalleryIndex;
+
     galleryTrack.style.transform = `translateX(-${offset}px)`;
 }
 
@@ -235,9 +255,9 @@ function renderGame(gameId) {
         galleryTrack.appendChild(slide);
     });
 
-    currentGalleryIndex = 1;
-
-    requestAnimationFrame(updateGallery);
+        galleryVisibleCount = null;
+    
+        requestAnimationFrame(updateGallery);
 }
 
 function openGame(gameId) {
@@ -360,7 +380,11 @@ document.querySelector(".gallery-prev").addEventListener("click", function() {
 document.querySelector(".gallery-next").addEventListener("click", function() {
     if (!galleryTrack) return;
 
-    const maximumIndex = Math.max(0, galleryTrack.children.length - 5);
+    const visibleCount = getGalleryVisibleCount();
+    const maximumIndex = Math.max(
+        0,
+        galleryTrack.children.length - visibleCount
+    );
 
     if (currentGalleryIndex < maximumIndex) {
         currentGalleryIndex++;
