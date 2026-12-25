@@ -316,6 +316,23 @@ function updatePage() {
 
 window.addEventListener("hashchange", updatePage);
 window.addEventListener("resize", updateGallery);
+document.querySelectorAll(
+    ".topbar nav a, .footer-nav a, .logo-link, .footer-logo"
+).forEach(function(link) {
+    link.addEventListener("click", function(event) {
+        const targetHash = link.getAttribute("href");
+
+        if (!targetHash || !targetHash.startsWith("#")) return;
+
+        event.preventDefault();
+
+        if (window.location.hash === targetHash) {
+            window.scrollTo(0, 0);
+        } else {
+            window.location.hash = targetHash;
+        }
+    });
+});
 
 renderDevlogCards();
 updatePage();
