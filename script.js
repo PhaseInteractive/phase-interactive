@@ -70,7 +70,7 @@ const devlogs = [
         date: "12/24/2026",
         title: "Webpage Finished!",
         preview: "We're excited to announce that the official Phase Interactive website is finally complete! As a brand-new...",
-        image: "Website finished article photo.png",
+        image: "website-finished-article.png",
         content: [
             "We're excited to announce that the official Phase Interactive website is finally complete! As a brand-new independent game development studio, this marks one of our first major milestones and the beginning of an exciting journey.",
             "Phase Interactive was created with a simple goal: to develop unique, creative, and memorable gaming experiences. Although we're still in the early stages and haven't released any games yet, we have big ambitions for the future. We believe games should inspire curiosity, encourage exploration, and provide experiences that players can truly enjoy.",
