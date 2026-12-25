@@ -1657,3 +1657,23 @@ nav a {
         object-fit: contain;
     }
 }
+
+.team-art {
+    width: 100%;
+    height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(
+        135deg,
+        rgb(55, 35, 95),
+        rgb(23, 13, 44)
+    );
+    overflow: hidden;
+}
+
+.team-logo {
+    width: 65%;
+    height: 65%;
+    object-fit: contain;
+}
