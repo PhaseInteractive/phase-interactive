@@ -42,43 +42,36 @@ const games = {
     }
 };
 
+
 const devlogs = [
     {
-        id: "Webpage Finished!",
+        id: "webpage-finished",
         category: "MAJOR UPDATE",
         date: "12/24/2026",
         title: "Webpage Finished!",
         preview: "We're excited to announce that the official Phase Interactive website is finally complete! As a brand-new...",
         image: "Phase-Interactive-Logo.svg",
         content: [
-            We're excited to announce that the official Phase Interactive website is finally complete! As a brand-new independent game development studio, this marks one of our first major milestones and the beginning of an exciting journey.Phase Interactive was created with a simple goal: to develop unique, creative, and memorable gaming experiences. Although we're still in the early stages and haven't released any games yet, we have big ambitions for the future. We believe games should inspire curiosity, encourage exploration, and provide experiences that players can truly enjoy.Our new website is the first step toward making those ambitions a reality. It gives us a place to introduce ourselves, showcase our ideas, and share our progress as we begin our journey into game development.
-            
-            Explore Our Website We've designed our website to be simple, modern, and easy to navigate, with several sections dedicated to different aspects of Phase Interactive.
-            
-            Home: The starting point of our website, introducing visitors to Phase Interactive and our vision for creating immersive worlds, exciting adventures, and unique gaming experiences.
-            
-            Games: A dedicated section showcasing our planned projects, including Miner's Tomb and Riverside. Although neither game has been released yet, visitors can learn about their concepts, gameplay ideas, and what we hope to create.
-            
-            About: Learn more about who we are, our values, and our goals as a new independent game development studio. We're passionate about creativity, originality, and building games that offer something special.
-            
-            Devlog: Follow our development journey through announcements, progress reports, and behind-the-scenes updates. We hope to share both our achievements and the challenges we encounter as we learn and grow.
-            
-            Contact: A place for visitors to reach out with questions, suggestions, feedback, or anything else related to Phase Interactive.
-            
-            Our Vision for the Future
-            
-            While Phase Interactive is only just getting started, we're excited about the possibilities ahead. Our focus is on learning, experimenting with new ideas, and gradually turning our game concepts into playable experiences.We know that building games takes time, dedication, and plenty of trial and error. Rather than rushing to release something, we want to focus on creating experiences we're genuinely proud of.
-            
-            As we continue developing our projects, we'll use this website to share our progress, introduce new ideas, and keep everyone informed about what's happening behind the scenes.
-            
-            Just the Beginning
-            
-            Completing our website is an exciting first step, but there's still a long journey ahead. We may be a new studio with no released games yet, but we're determined to turn our ideas into reality.
-            
-            Thank you to everyone taking the time to discover Phase Interactive and learn about what we hope to accomplish. Welcome to Phase Interactive. Our journey starts here!
+            "We're excited to announce that the official Phase Interactive website is finally complete! As a brand-new independent game development studio, this marks one of our first major milestones and the beginning of an exciting journey.",
+            "Phase Interactive was created with a simple goal: to develop unique, creative, and memorable gaming experiences. Although we're still in the early stages and haven't released any games yet, we have big ambitions for the future. We believe games should inspire curiosity, encourage exploration, and provide experiences that players can truly enjoy.",
+            "Our new website is the first step toward making those ambitions a reality. It gives us a place to introduce ourselves, showcase our ideas, and share our progress as we begin our journey into game development.",
+            "Explore Our Website",
+            "We've designed our website to be simple, modern, and easy to navigate, with several sections dedicated to different aspects of Phase Interactive.",
+            "Home: The starting point of our website, introducing visitors to Phase Interactive and our vision for creating immersive worlds, exciting adventures, and unique gaming experiences.",
+            "Games: A dedicated section showcasing our planned projects, including Miner's Tomb and Riverside. Although neither game has been released yet, visitors can learn about their concepts, gameplay ideas, and what we hope to create.",
+            "About: Learn more about who we are, our values, and our goals as a new independent game development studio. We're passionate about creativity, originality, and building games that offer something special.",
+            "Devlog: Follow our development journey through announcements, progress reports, and behind-the-scenes updates. We hope to share both our achievements and the challenges we encounter as we learn and grow.",
+            "Contact: A place for visitors to reach out with questions, suggestions, feedback, or anything else related to Phase Interactive.",
+            "Our Vision for the Future",
+            "While Phase Interactive is only just getting started, we're excited about the possibilities ahead. Our focus is on learning, experimenting with new ideas, and gradually turning our game concepts into playable experiences. We know that building games takes time, dedication, and plenty of trial and error. Rather than rushing to release something, we want to focus on creating experiences we're genuinely proud of.",
+            "As we continue developing our projects, we'll use this website to share our progress, introduce new ideas, and keep everyone informed about what's happening behind the scenes.",
+            "Just the Beginning",
+            "Completing our website is an exciting first step, but there's still a long journey ahead. We may be a new studio with no released games yet, but we're determined to turn our ideas into reality.",
+            "Thank you to everyone taking the time to discover Phase Interactive and learn about what we hope to accomplish. Welcome to Phase Interactive. Our journey starts here!"
         ]
-    },
+    }
 ];
+
 
 function renderDevlogCards() {
     const list = document.getElementById("devlog-list");
